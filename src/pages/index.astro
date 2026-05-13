@@ -1,0 +1,497 @@
+---
+import Layout from '../layouts/Layout.astro';
+import ThemeToggle from '../components/ThemeToggle.vue';
+import LangToggle from '../components/LangToggle.vue';
+import { translations } from '../i18n/translations.js';
+---
+<Layout>
+
+<div id="scroll-progress" class="fixed top-0 left-0 z-[100] h-[3px] bg-gradient-to-r from-accent via-emerald-400 to-accent" style="width:0%;transition:width 0.1s linear;"></div>
+<div id="cursor-dot"  class="fixed top-0 left-0 w-3 h-3 rounded-full bg-accent pointer-events-none z-[999] hidden md:block" style="transition:transform 0.1s ease;"></div>
+<div id="cursor-ring" class="fixed top-0 left-0 w-8 h-8 rounded-full border border-accent/50 pointer-events-none z-[998] hidden md:block" style="transition:left 0.12s ease,top 0.12s ease,transform 0.2s ease;"></div>
+
+<nav class="fixed top-[3px] left-0 right-0 z-50 backdrop-blur-md bg-white/80 dark:bg-gray-950/80 border-b border-gray-100 dark:border-gray-800 transition-all duration-300">
+  <div class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
+    <a href="#" class="font-display font-bold text-xl"><span class="text-accent">R</span>T.</a>
+    <div class="hidden md:flex items-center gap-8">
+      <a href="#about"      class="text-sm font-medium text-gray-600 dark:text-gray-400 hover:text-accent transition-colors relative group" data-key="nav.about">About<span class="absolute -bottom-1 left-0 w-0 h-px bg-accent transition-all duration-300 group-hover:w-full"></span></a>
+      <a href="#skills"     class="text-sm font-medium text-gray-600 dark:text-gray-400 hover:text-accent transition-colors relative group" data-key="nav.skills">Skills<span class="absolute -bottom-1 left-0 w-0 h-px bg-accent transition-all duration-300 group-hover:w-full"></span></a>
+      <a href="#terminal"   class="text-sm font-medium text-gray-600 dark:text-gray-400 hover:text-accent transition-colors relative group">Code<span class="absolute -bottom-1 left-0 w-0 h-px bg-accent transition-all duration-300 group-hover:w-full"></span></a>
+      <a href="#projects"   class="text-sm font-medium text-gray-600 dark:text-gray-400 hover:text-accent transition-colors relative group" data-key="nav.projects">Projects<span class="absolute -bottom-1 left-0 w-0 h-px bg-accent transition-all duration-300 group-hover:w-full"></span></a>
+      <a href="#experience" class="text-sm font-medium text-gray-600 dark:text-gray-400 hover:text-accent transition-colors relative group" data-key="nav.experience">Experience<span class="absolute -bottom-1 left-0 w-0 h-px bg-accent transition-all duration-300 group-hover:w-full"></span></a>
+      <a href="#contact"    class="text-sm font-medium text-gray-600 dark:text-gray-400 hover:text-accent transition-colors relative group" data-key="nav.contact">Contact<span class="absolute -bottom-1 left-0 w-0 h-px bg-accent transition-all duration-300 group-hover:w-full"></span></a>
+    </div>
+    <div class="flex items-center gap-3">
+      <ThemeToggle client:load />
+      <LangToggle client:load />
+      <a href="https://www.upwork.com/freelancers/~017358f621340ab6d5" target="_blank" class="hidden md:inline-flex items-center gap-2 px-4 py-2 rounded-full bg-accent text-white text-sm font-medium hover:bg-accent/90 transition-all hover:scale-105 hover:shadow-lg hover:shadow-accent/30" data-key="nav.hire">Hire me</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="about" class="min-h-screen flex items-center pt-24 pb-16 px-6 relative overflow-hidden">
+  <canvas id="particles-canvas" class="absolute inset-0 w-full h-full pointer-events-none"></canvas>
+  <div class="absolute -top-40 -right-40 w-96 h-96 rounded-full bg-accent/5 dark:bg-accent/10 blur-3xl animate-pulse" style="animation-duration:4s"></div>
+  <div class="absolute -bottom-40 -left-40 w-96 h-96 rounded-full bg-emerald-500/5 dark:bg-emerald-500/10 blur-3xl animate-pulse" style="animation-duration:6s"></div>
+  <div class="max-w-6xl mx-auto w-full grid md:grid-cols-2 gap-12 items-center relative">
+    <div class="reveal-left">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-emerald-200 dark:border-emerald-800 bg-emerald-50 dark:bg-emerald-950 mb-6">
+        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+        <span class="text-xs font-medium text-emerald-700 dark:text-emerald-400" data-key="hero.available">Available for freelance</span>
+      </div>
+      <p class="text-lg text-gray-500 dark:text-gray-400 mb-2" data-key="hero.greeting">Hi, I'm</p>
+      <h1 class="font-display font-bold text-5xl md:text-6xl lg:text-7xl tracking-tight mb-4 leading-none">
+        Romaim<br/><span class="gradient-text">Talledo</span>
+      </h1>
+      <div class="flex items-center gap-3 mb-4">
+        <div class="h-px flex-1 bg-gradient-to-r from-accent/50 to-transparent"></div>
+        <p class="font-mono text-sm text-accent" data-key="hero.title">Full Stack Developer</p>
+      </div>
+      <p class="text-gray-500 dark:text-gray-400 font-mono text-sm mb-4" data-key="hero.subtitle">Systems Engineer · Laravel · Vue.js · Angular · Python</p>
+      <p class="text-gray-600 dark:text-gray-300 text-base leading-relaxed mb-8 max-w-md" data-key="hero.description">I build robust web applications, REST APIs, and management systems. Based in Piura, Peru — available for remote work worldwide.</p>
+      <div class="flex flex-wrap gap-3">
+        <a href="https://www.upwork.com/freelancers/~017358f621340ab6d5" target="_blank" class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-accent text-white font-medium hover:bg-accent/90 transition-all hover:scale-105 hover:shadow-lg hover:shadow-accent/30 group" data-key="hero.cta_primary">Hire me on Upwork <span class="transition-transform group-hover:translate-x-1">&#8599;</span></a>
+        <a href="#projects" class="inline-flex items-center gap-2 px-6 py-3 rounded-full border border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-300 font-medium hover:border-accent hover:text-accent transition-all group" data-key="hero.cta_secondary">View my work <span class="transition-transform group-hover:translate-x-1">&#8594;</span></a>
+      </div>
+    </div>
+    <div class="reveal-right hidden md:flex justify-center">
+      <div class="relative">
+        <div class="w-64 h-64 rounded-3xl bg-gradient-to-br from-accent/20 to-emerald-500/20 dark:from-accent/30 dark:to-emerald-500/30 flex items-center justify-center hero-float border border-white/20 dark:border-gray-700 hover:scale-105 transition-transform duration-500">
+          <div class="text-center">
+            <div class="font-display font-black text-7xl bg-gradient-to-br from-accent to-emerald-500 bg-clip-text text-transparent">RT</div>
+            <div class="font-mono text-xs text-gray-500 dark:text-gray-400 mt-2">Full Stack Dev</div>
+          </div>
+        </div>
+        <div class="absolute -top-4 -right-4 w-16 h-16 rounded-2xl bg-white dark:bg-gray-800 border border-gray-100 dark:border-gray-700 flex items-center justify-center shadow-lg text-2xl hero-float hover:scale-110 transition-transform" style="animation-delay:1s">&#9889;</div>
+        <div class="absolute -bottom-4 -left-4 w-16 h-16 rounded-2xl bg-white dark:bg-gray-800 border border-gray-100 dark:border-gray-700 flex items-center justify-center shadow-lg text-2xl hero-float hover:scale-110 transition-transform" style="animation-delay:2s">&#128640;</div>
+        <div class="absolute top-1/2 -right-8 w-14 h-14 rounded-2xl bg-white dark:bg-gray-800 border border-gray-100 dark:border-gray-700 flex items-center justify-center shadow-lg text-xl hero-float hover:scale-110 transition-transform" style="animation-delay:0.5s">&#127891;</div>
+      </div>
+    </div>
+  </div>
+  <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 animate-bounce">
+    <span class="text-xs text-gray-400 font-mono">scroll</span>
+    <div class="w-px h-8 bg-gradient-to-b from-accent to-transparent"></div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="py-12 px-6 border-y border-gray-100 dark:border-gray-800">
+  <div class="max-w-6xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-6">
+    <div class="text-center p-4 reveal-up cursor-default group">
+      <div class="flex items-baseline justify-center gap-1"><span class="font-display font-bold text-3xl md:text-4xl text-accent counter group-hover:scale-110 transition-transform inline-block" data-target="2">0</span><span class="font-display font-bold text-xl text-accent/70">+ Years</span></div>
+      <div class="text-sm text-gray-500 dark:text-gray-400 mt-1" data-key="about.card1_sub">Professional experience</div>
+    </div>
+    <div class="text-center p-4 reveal-up cursor-default group">
+      <div class="flex items-baseline justify-center gap-1"><span class="font-display font-bold text-3xl md:text-4xl text-accent counter group-hover:scale-110 transition-transform inline-block" data-target="18">0</span><span class="font-display font-bold text-xl text-accent/70">+</span></div>
+      <div class="text-sm text-gray-500 dark:text-gray-400 mt-1" data-key="about.card2_sub">GitHub repositories</div>
+    </div>
+    <div class="text-center p-4 reveal-up cursor-default group">
+      <div class="flex items-baseline justify-center gap-1"><span class="font-display font-bold text-3xl md:text-4xl text-accent counter group-hover:scale-110 transition-transform inline-block" data-target="3">0</span></div>
+      <div class="text-sm text-gray-500 dark:text-gray-400 mt-1" data-key="about.card3_sub">Production apps</div>
+    </div>
+    <div class="text-center p-4 reveal-up cursor-default group">
+      <div class="flex items-baseline justify-center gap-1"><span class="font-display font-bold text-3xl md:text-4xl text-accent counter group-hover:scale-110 transition-transform inline-block" data-target="100">0</span><span class="font-display font-bold text-xl text-accent/70">%</span></div>
+      <div class="text-sm text-gray-500 dark:text-gray-400 mt-1" data-key="about.card4_sub">Remote ready</div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS 3D -->
+<section id="skills" class="py-24 px-6">
+  <div class="max-w-6xl mx-auto">
+    <div class="text-center mb-16 reveal-up">
+      <p class="font-mono text-accent text-sm mb-2">// technologies</p>
+      <h2 class="font-display font-bold text-4xl md:text-5xl mb-4" data-key="skills.title">Tech Stack</h2>
+      <p class="text-gray-500 dark:text-gray-400" data-key="skills.subtitle">Technologies I work with daily</p>
+    </div>
+    <div class="grid md:grid-cols-3 gap-8">
+      <div class="card-3d p-6 rounded-2xl border border-gray-100 dark:border-gray-800 bg-gray-50/50 dark:bg-gray-900/50 reveal-left hover:border-accent/50 transition-all duration-300">
+        <h3 class="font-display font-semibold text-lg mb-6 flex items-center gap-2" data-key="skills.frontend"><span class="text-accent">&#11041;</span> Frontend</h3>
+        <div class="mb-4"><div class="flex justify-between text-sm mb-1"><span class="text-gray-700 dark:text-gray-300">Vue.js 3</span><span class="font-mono text-accent text-xs">88%</span></div><div class="h-1.5 bg-gray-200 dark:bg-gray-700 rounded-full overflow-hidden"><div class="h-full rounded-full bg-gradient-to-r from-accent to-accent/70 skill-bar" style="--bar-width:88%"></div></div></div>
+        <div class="mb-4"><div class="flex justify-between text-sm mb-1"><span class="text-gray-700 dark:text-gray-300">Angular</span><span class="font-mono text-accent text-xs">82%</span></div><div class="h-1.5 bg-gray-200 dark:bg-gray-700 rounded-full overflow-hidden"><div class="h-full rounded-full bg-gradient-to-r from-accent to-accent/70 skill-bar" style="--bar-width:82%"></div></div></div>
+        <div class="mb-4"><div class="flex justify-between text-sm mb-1"><span class="text-gray-700 dark:text-gray-300">TypeScript</span><span class="font-mono text-accent text-xs">78%</span></div><div class="h-1.5 bg-gray-200 dark:bg-gray-700 rounded-full overflow-hidden"><div class="h-full rounded-full bg-gradient-to-r from-accent to-accent/70 skill-bar" style="--bar-width:78%"></div></div></div>
+        <div class="mb-4"><div class="flex justify-between text-sm mb-1"><span class="text-gray-700 dark:text-gray-300">JavaScript</span><span class="font-mono text-accent text-xs">85%</span></div><div class="h-1.5 bg-gray-200 dark:bg-gray-700 rounded-full overflow-hidden"><div class="h-full rounded-full bg-gradient-to-r from-accent to-accent/70 skill-bar" style="--bar-width:85%"></div></div></div>
+        <div class="mb-4"><div class="flex justify-between text-sm mb-1"><span class="text-gray-700 dark:text-gray-300">Tailwind CSS</span><span class="font-mono text-accent text-xs">90%</span></div><div class="h-1.5 bg-gray-200 dark:bg-gray-700 rounded-full overflow-hidden"><div class="h-full rounded-full bg-gradient-to-r from-accent to-accent/70 skill-bar" style="--bar-width:90%"></div></div></div>
+      </div>
+      <div class="card-3d p-6 rounded-2xl border border-gray-100 dark:border-gray-800 bg-gray-50/50 dark:bg-gray-900/50 reveal-up hover:border-emerald-500/50 transition-all duration-300">
+        <h3 class="font-display font-semibold text-lg mb-6 flex items-center gap-2" data-key="skills.backend"><span class="text-emerald-500">&#11041;</span> Backend</h3>
+        <div class="mb-4"><div class="flex justify-between text-sm mb-1"><span class="text-gray-700 dark:text-gray-300">Laravel</span><span class="font-mono text-emerald-500 text-xs">90%</span></div><div class="h-1.5 bg-gray-200 dark:bg-gray-700 rounded-full overflow-hidden"><div class="h-full rounded-full bg-gradient-to-r from-emerald-500 to-emerald-500/70 skill-bar" style="--bar-width:90%"></div></div></div>
+        <div class="mb-4"><div class="flex justify-between text-sm mb-1"><span class="text-gray-700 dark:text-gray-300">PHP</span><span class="font-mono text-emerald-500 text-xs">85%</span></div><div class="h-1.5 bg-gray-200 dark:bg-gray-700 rounded-full overflow-hidden"><div class="h-full rounded-full bg-gradient-to-r from-emerald-500 to-emerald-500/70 skill-bar" style="--bar-width:85%"></div></div></div>
+        <div class="mb-4"><div class="flex justify-between text-sm mb-1"><span class="text-gray-700 dark:text-gray-300">Python</span><span class="font-mono text-emerald-500 text-xs">75%</span></div><div class="h-1.5 bg-gray-200 dark:bg-gray-700 rounded-full overflow-hidden"><div class="h-full rounded-full bg-gradient-to-r from-emerald-500 to-emerald-500/70 skill-bar" style="--bar-width:75%"></div></div></div>
+        <div class="mb-4"><div class="flex justify-between text-sm mb-1"><span class="text-gray-700 dark:text-gray-300">Django</span><span class="font-mono text-emerald-500 text-xs">70%</span></div><div class="h-1.5 bg-gray-200 dark:bg-gray-700 rounded-full overflow-hidden"><div class="h-full rounded-full bg-gradient-to-r from-emerald-500 to-emerald-500/70 skill-bar" style="--bar-width:70%"></div></div></div>
+        <div class="mb-4"><div class="flex justify-between text-sm mb-1"><span class="text-gray-700 dark:text-gray-300">Node.js</span><span class="font-mono text-emerald-500 text-xs">65%</span></div><div class="h-1.5 bg-gray-200 dark:bg-gray-700 rounded-full overflow-hidden"><div class="h-full rounded-full bg-gradient-to-r from-emerald-500 to-emerald-500/70 skill-bar" style="--bar-width:65%"></div></div></div>
+      </div>
+      <div class="card-3d p-6 rounded-2xl border border-gray-100 dark:border-gray-800 bg-gray-50/50 dark:bg-gray-900/50 reveal-right hover:border-purple-500/50 transition-all duration-300">
+        <h3 class="font-display font-semibold text-lg mb-6 flex items-center gap-2" data-key="skills.database"><span class="text-purple-500">&#11041;</span> Database &amp; Tools</h3>
+        <div class="flex flex-wrap gap-2">
+          <span class="tool-tag">MySQL</span><span class="tool-tag">PostgreSQL</span><span class="tool-tag">Redis</span><span class="tool-tag">Git</span><span class="tool-tag">Docker</span><span class="tool-tag">Linux</span><span class="tool-tag">Postman</span><span class="tool-tag">AWS S3</span><span class="tool-tag">Vercel</span><span class="tool-tag">REST APIs</span><span class="tool-tag">Sanctum</span><span class="tool-tag">JWT</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TERMINAL -->
+<section id="terminal" class="py-24 px-6 bg-gray-950 dark:bg-black relative overflow-hidden">
+  <div class="absolute top-0 left-1/4 w-96 h-px bg-gradient-to-r from-transparent via-accent/30 to-transparent pointer-events-none"></div>
+  <div class="absolute bottom-0 right-1/4 w-96 h-px bg-gradient-to-r from-transparent via-emerald-500/30 to-transparent pointer-events-none"></div>
+  <div class="max-w-4xl mx-auto">
+    <div class="text-center mb-12 reveal-up">
+      <p class="font-mono text-accent text-sm mb-2">// proof of work</p>
+      <h2 class="font-display font-bold text-4xl md:text-5xl mb-4 text-white">Full Stack in action</h2>
+      <p class="text-gray-400">Real code. Real architecture. Real developer.</p>
+    </div>
+    <div class="reveal-up rounded-2xl overflow-hidden border border-gray-700 shadow-2xl shadow-black/50">
+      <div class="flex items-center gap-2 px-4 py-3 bg-gray-800 border-b border-gray-700">
+        <div class="w-3 h-3 rounded-full bg-red-500"></div>
+        <div class="w-3 h-3 rounded-full bg-yellow-500"></div>
+        <div class="w-3 h-3 rounded-full bg-green-500"></div>
+        <span class="ml-4 text-xs text-gray-400 font-mono">romaim@portfolio ~ </span>
+        <div class="ml-auto flex gap-2">
+          <button id="tab-laravel" class="term-tab active px-3 py-1 rounded text-xs font-mono">Laravel</button>
+          <button id="tab-vue"     class="term-tab        px-3 py-1 rounded text-xs font-mono">Vue.js</button>
+          <button id="tab-api"     class="term-tab        px-3 py-1 rounded text-xs font-mono">REST API</button>
+        </div>
+      </div>
+      <div class="bg-gray-900 p-6 min-h-80 font-mono text-sm overflow-x-auto">
+        <div id="code-laravel" class="code-pane">
+          <div class="text-gray-500 text-xs mb-3">// Laravel Service Layer — RBAC + DB Transactions</div>
+          <div><span class="c-purple">class</span> <span class="c-green">ProjectService</span></div>
+          <div class="ml-4 mt-1"><span class="c-purple">public function</span> <span class="c-blue">create</span>(<span class="c-orange">array</span> <span class="c-white">$data</span>, <span class="c-orange">User</span> <span class="c-white">$user</span>): <span class="c-orange">Project</span></div>
+          <div class="ml-4">{`{`}</div>
+          <div class="ml-8 c-gray">// Authorize based on role</div>
+          <div class="ml-8"><span class="c-purple">if</span> (!<span class="c-white">$user</span>-&gt;<span class="c-blue">can</span>(<span class="c-yellow">'projects.create'</span>)) {`{`}</div>
+          <div class="ml-12"><span class="c-purple">throw new</span> <span class="c-red">AuthorizationException</span>();</div>
+          <div class="ml-8">{`}`}</div>
+          <div class="ml-8 mt-2"><span class="c-purple">return</span> <span class="c-white">DB</span>::<span class="c-blue">transaction</span>(<span class="c-purple">fn</span>() =&gt; {`{`}</div>
+          <div class="ml-12"><span class="c-white">$p</span> = <span class="c-white">Project</span>::<span class="c-blue">create</span>([<span class="c-yellow">'user_id'</span> =&gt; <span class="c-white">$user</span>-&gt;id, <span class="c-yellow">'status'</span> =&gt; <span class="c-yellow">'active'</span>]);</div>
+          <div class="ml-12"><span class="c-white">$p</span>-&gt;<span class="c-blue">assignTeam</span>(<span class="c-white">$data</span>[<span class="c-yellow">'team'</span>]);</div>
+          <div class="ml-12"><span class="c-purple">return</span> <span class="c-white">$p</span>;</div>
+          <div class="ml-8">{`});`}</div>
+          <div class="ml-4">{`}`}</div>
+          <div class="mt-3 flex items-center gap-2"><span class="text-emerald-400">&#10003;</span><span class="text-gray-400 text-xs">RBAC · Transactions · Service Layer · Clean Architecture</span></div>
+        </div>
+        <div id="code-vue" class="code-pane hidden">
+          <div class="text-gray-500 text-xs mb-3">// Vue 3 Composition API — Real-time composable</div>
+          <div><span class="c-purple">const</span> <span class="c-blue">useDashboard</span> = () =&gt; {`{`}</div>
+          <div class="ml-4"><span class="c-purple">const</span> <span class="c-white">projects</span> = <span class="c-blue">ref</span>([]);</div>
+          <div class="ml-4"><span class="c-purple">const</span> <span class="c-white">loading</span>  = <span class="c-blue">ref</span>(<span class="c-orange">false</span>);</div>
+          <div class="ml-4 mt-2"><span class="c-purple">const</span> <span class="c-blue">fetch</span> = <span class="c-purple">async</span> () =&gt; {`{`}</div>
+          <div class="ml-8"><span class="c-white">loading</span>.value = <span class="c-orange">true</span>;</div>
+          <div class="ml-8"><span class="c-purple">const</span> {`{ data }`} = <span class="c-purple">await</span> <span class="c-white">api</span>.<span class="c-blue">get</span>(<span class="c-yellow">'/projects'</span>);</div>
+          <div class="ml-8"><span class="c-white">projects</span>.value = data; <span class="c-white">loading</span>.value = <span class="c-orange">false</span>;</div>
+          <div class="ml-4">{`};`}</div>
+          <div class="ml-4 mt-2"><span class="c-blue">watch</span>(<span class="c-white">projects</span>, val =&gt; <span class="c-white">chart</span>.<span class="c-blue">update</span>(val));</div>
+          <div class="ml-4 mt-1"><span class="c-blue">onMounted</span>(<span class="c-white">fetch</span>);</div>
+          <div class="ml-4"><span class="c-purple">return</span> {`{ projects, loading, fetch };`}</div>
+          <div>{`};`}</div>
+          <div class="mt-3 flex items-center gap-2"><span class="text-emerald-400">&#10003;</span><span class="text-gray-400 text-xs">Composition API · Reactivity · Composables · Watch</span></div>
+        </div>
+        <div id="code-api" class="code-pane hidden">
+          <div class="text-gray-500 text-xs mb-3">// Laravel REST API — Sanctum + Resources + Pagination</div>
+          <div class="c-gray">// routes/api.php</div>
+          <div><span class="c-white">Route</span>::<span class="c-blue">middleware</span>([<span class="c-yellow">'auth:sanctum'</span>])-&gt;<span class="c-blue">group</span>(<span class="c-purple">function</span>() {`{`}</div>
+          <div class="ml-4"><span class="c-white">Route</span>::<span class="c-blue">apiResource</span>(<span class="c-yellow">'projects'</span>, <span class="c-green">ProjectController</span>::class);</div>
+          <div class="ml-4"><span class="c-white">Route</span>::<span class="c-blue">post</span>(<span class="c-yellow">'projects/&#123;id&#125;/assign'</span>, [<span class="c-green">ProjectController</span>::class, <span class="c-yellow">'assign'</span>]);</div>
+          <div>{`});`}</div>
+          <div class="mt-3 c-gray">// Controller response</div>
+          <div><span class="c-purple">return</span> <span class="c-green">ProjectResource</span>::<span class="c-blue">collection</span>(</div>
+          <div class="ml-4"><span class="c-white">Project</span>::<span class="c-blue">with</span>([<span class="c-yellow">'team'</span>, <span class="c-yellow">'tasks'</span>])</div>
+          <div class="ml-8">-&gt;<span class="c-blue">where</span>(<span class="c-yellow">'user_id'</span>, <span class="c-white">auth</span>()-&gt;<span class="c-blue">id</span>())</div>
+          <div class="ml-8">-&gt;<span class="c-blue">latest</span>()-&gt;<span class="c-blue">paginate</span>(<span class="c-orange">15</span>)</div>
+          <div>);</div>
+          <div class="mt-3 flex items-center gap-2"><span class="text-emerald-400">&#10003;</span><span class="text-gray-400 text-xs">Sanctum Auth · API Resources · Eager Loading · Pagination</span></div>
+        </div>
+      </div>
+      <div class="flex items-center gap-4 px-4 py-2 bg-accent/10 border-t border-gray-700 text-xs font-mono">
+        <span class="text-emerald-400">&#9679; LIVE</span>
+        <span class="text-gray-400" id="term-status">Laravel 10 · PHP 8.2 · MySQL 8.0</span>
+        <span class="ml-auto text-gray-500">romaim@portfolio</span>
+      </div>
+    </div>
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-8">
+      <div class="reveal-up p-4 rounded-xl bg-gray-800 border border-gray-700 hover:border-accent/50 transition-all hover:-translate-y-1" ><div class="text-xl mb-1">&#128994;</div><div class="text-xs text-gray-400 mb-1">Availability</div><div class="text-sm font-mono font-medium text-emerald-400" data-key="status.available">Open to work</div></div>
+      <div class="reveal-up p-4 rounded-xl bg-gray-800 border border-gray-700 hover:border-accent/50 transition-all hover:-translate-y-1" style="animation-delay:.1s"><div class="text-xl mb-1">&#128336;</div><div class="text-xs text-gray-400 mb-1">Timezone</div><div class="text-sm font-mono font-medium text-accent" data-key="status.timezone">GMT-5 (Piura)</div></div>
+      <div class="reveal-up p-4 rounded-xl bg-gray-800 border border-gray-700 hover:border-accent/50 transition-all hover:-translate-y-1" style="animation-delay:.2s"><div class="text-xl mb-1">&#9889;</div><div class="text-xs text-gray-400 mb-1">Response time</div><div class="text-sm font-mono font-medium text-yellow-400" data-key="status.response">&#60; 2 hours</div></div>
+      <div class="reveal-up p-4 rounded-xl bg-gray-800 border border-gray-700 hover:border-accent/50 transition-all hover:-translate-y-1" style="animation-delay:.3s"><div class="text-xl mb-1">&#127758;</div><div class="text-xs text-gray-400 mb-1">Work style</div><div class="text-sm font-mono font-medium text-purple-400" data-key="status.remote">100% Remote</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects" class="py-24 px-6 bg-gray-50/50 dark:bg-gray-900/30">
+  <div class="max-w-6xl mx-auto">
+    <div class="text-center mb-16 reveal-up">
+      <p class="font-mono text-accent text-sm mb-2">// portfolio</p>
+      <h2 class="font-display font-bold text-4xl md:text-5xl mb-4" data-key="projects.title">Featured Projects</h2>
+      <p class="text-gray-500 dark:text-gray-400" data-key="projects.subtitle">Real production work and personal projects</p>
+    </div>
+    <div class="grid md:grid-cols-2 gap-6">
+      <div class="reveal-up group p-6 rounded-2xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 hover:border-accent/60 transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl">
+        <div class="flex items-start justify-between mb-4"><div><span class="inline-block text-xs px-2 py-1 rounded-md border font-medium mb-2 bg-blue-50 dark:bg-blue-950 text-blue-700 dark:text-blue-300 border-blue-200 dark:border-blue-800">Production</span><h3 class="font-display font-bold text-xl group-hover:text-accent transition-colors" data-key="projects.wai.title">Wai-Gestor</h3><p class="text-sm text-gray-500 dark:text-gray-400" data-key="projects.wai.subtitle">Project Management System</p></div><div class="w-10 h-10 rounded-xl bg-gradient-to-br from-accent to-accent/50 flex items-center justify-center text-white font-mono font-bold text-sm flex-shrink-0 group-hover:scale-110 transition-transform">W</div></div>
+        <p class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed mb-4" data-key="projects.wai.desc">Real production project built for Wai Technology (2024). Complete platform for project lifecycle, team collaboration, and quote generation.</p>
+        <ul class="space-y-1 mb-4"><li class="text-xs text-gray-500 dark:text-gray-400 flex items-center gap-2"><span class="text-accent">&#10003;</span>Role-based access (Admin/Manager/User)</li><li class="text-xs text-gray-500 dark:text-gray-400 flex items-center gap-2"><span class="text-accent">&#10003;</span>Interactive Kanban dashboard</li><li class="text-xs text-gray-500 dark:text-gray-400 flex items-center gap-2"><span class="text-accent">&#10003;</span>Automated quote generation</li><li class="text-xs text-gray-500 dark:text-gray-400 flex items-center gap-2"><span class="text-accent">&#10003;</span>Full REST API backend</li></ul>
+        <div class="flex flex-wrap gap-1.5 mb-4"><span class="tag">Angular</span><span class="tag">TypeScript</span><span class="tag">Laravel</span><span class="tag">PostgreSQL</span><span class="tag">Tailwind</span></div>
+        <a href="https://github.com/RTalledo27/Wai-Gestor" target="_blank" class="inline-flex items-center gap-1.5 text-sm text-accent hover:text-accent/80 font-medium group/link"><span data-key="projects.view_code">View code</span><span class="transition-transform group-hover/link:translate-x-1">&#8594;</span></a>
+      </div>
+      <div class="reveal-up group p-6 rounded-2xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 hover:border-purple-500/60 transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl" style="animation-delay:.1s">
+        <div class="flex items-start justify-between mb-4"><div><span class="inline-block text-xs px-2 py-1 rounded-md border font-medium mb-2 bg-purple-50 dark:bg-purple-950 text-purple-700 dark:text-purple-300 border-purple-200 dark:border-purple-800">AI</span><h3 class="font-display font-bold text-xl group-hover:text-accent transition-colors" data-key="projects.ai.title">AsistenteVirtualAI</h3><p class="text-sm text-gray-500 dark:text-gray-400" data-key="projects.ai.subtitle">AI Virtual Assistant</p></div><div class="w-10 h-10 rounded-xl bg-gradient-to-br from-purple-500 to-purple-500/50 flex items-center justify-center text-white font-mono font-bold text-sm flex-shrink-0 group-hover:scale-110 transition-transform">A</div></div>
+        <p class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed mb-4" data-key="projects.ai.desc">Full-stack AI application with OpenAI GPT integration. Intelligent conversational assistant with NLP and conversation history.</p>
+        <ul class="space-y-1 mb-4"><li class="text-xs text-gray-500 dark:text-gray-400 flex items-center gap-2"><span class="text-accent">&#10003;</span>OpenAI GPT integration</li><li class="text-xs text-gray-500 dark:text-gray-400 flex items-center gap-2"><span class="text-accent">&#10003;</span>Conversation history</li><li class="text-xs text-gray-500 dark:text-gray-400 flex items-center gap-2"><span class="text-accent">&#10003;</span>Secure API management</li><li class="text-xs text-gray-500 dark:text-gray-400 flex items-center gap-2"><span class="text-accent">&#10003;</span>RESTful architecture</li></ul>
+        <div class="flex flex-wrap gap-1.5 mb-4"><span class="tag">Django</span><span class="tag">Angular</span><span class="tag">Python</span><span class="tag">OpenAI API</span></div>
+        <a href="https://github.com/RTalledo27/AsistenteVirtualAI" target="_blank" class="inline-flex items-center gap-1.5 text-sm text-accent hover:text-accent/80 font-medium group/link"><span data-key="projects.view_code">View code</span><span class="transition-transform group-hover/link:translate-x-1">&#8594;</span></a>
+      </div>
+      <div class="reveal-up group p-6 rounded-2xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 hover:border-emerald-500/60 transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl" style="animation-delay:.2s">
+        <div class="flex items-start justify-between mb-4"><div><span class="inline-block text-xs px-2 py-1 rounded-md border font-medium mb-2 bg-emerald-50 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800">Full Stack</span><h3 class="font-display font-bold text-xl group-hover:text-accent transition-colors" data-key="projects.gestor.title">gestorProyectos</h3><p class="text-sm text-gray-500 dark:text-gray-400" data-key="projects.gestor.subtitle">Project &amp; Quote Manager</p></div><div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-500 to-emerald-500/50 flex items-center justify-center text-white font-mono font-bold text-sm flex-shrink-0 group-hover:scale-110 transition-transform">G</div></div>
+        <p class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed mb-4" data-key="projects.gestor.desc">Comprehensive management solution with granular role permissions, interactive dashboards, and automated proposal generation.</p>
+        <ul class="space-y-1 mb-4"><li class="text-xs text-gray-500 dark:text-gray-400 flex items-center gap-2"><span class="text-accent">&#10003;</span>Granular RBAC system</li><li class="text-xs text-gray-500 dark:text-gray-400 flex items-center gap-2"><span class="text-accent">&#10003;</span>Real-time dashboards</li><li class="text-xs text-gray-500 dark:text-gray-400 flex items-center gap-2"><span class="text-accent">&#10003;</span>Auto proposal generation</li><li class="text-xs text-gray-500 dark:text-gray-400 flex items-center gap-2"><span class="text-accent">&#10003;</span>Complete REST API</li></ul>
+        <div class="flex flex-wrap gap-1.5 mb-4"><span class="tag">Angular</span><span class="tag">TypeScript</span><span class="tag">Laravel</span><span class="tag">PostgreSQL</span></div>
+        <a href="https://github.com/RTalledo27/gestorProyectos" target="_blank" class="inline-flex items-center gap-1.5 text-sm text-accent hover:text-accent/80 font-medium group/link"><span data-key="projects.view_code">View code</span><span class="transition-transform group-hover/link:translate-x-1">&#8594;</span></a>
+      </div>
+      <div class="reveal-up group p-6 rounded-2xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 hover:border-amber-500/60 transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl" style="animation-delay:.3s">
+        <div class="flex items-start justify-between mb-4"><div><span class="inline-block text-xs px-2 py-1 rounded-md border font-medium mb-2 bg-amber-50 dark:bg-amber-950 text-amber-700 dark:text-amber-300 border-amber-200 dark:border-amber-800">REST API</span><h3 class="font-display font-bold text-xl group-hover:text-accent transition-colors" data-key="projects.apiwai.title">api-wai</h3><p class="text-sm text-gray-500 dark:text-gray-400" data-key="projects.apiwai.subtitle">Laravel REST API</p></div><div class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-500 to-amber-500/50 flex items-center justify-center text-white font-mono font-bold text-sm flex-shrink-0 group-hover:scale-110 transition-transform">a</div></div>
+        <p class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed mb-4" data-key="projects.apiwai.desc">Production REST API powering the Wai project management system. Clean architecture with Sanctum authentication.</p>
+        <ul class="space-y-1 mb-4"><li class="text-xs text-gray-500 dark:text-gray-400 flex items-center gap-2"><span class="text-accent">&#10003;</span>RESTful best practices</li><li class="text-xs text-gray-500 dark:text-gray-400 flex items-center gap-2"><span class="text-accent">&#10003;</span>Sanctum authentication</li><li class="text-xs text-gray-500 dark:text-gray-400 flex items-center gap-2"><span class="text-accent">&#10003;</span>Clean service architecture</li><li class="text-xs text-gray-500 dark:text-gray-400 flex items-center gap-2"><span class="text-accent">&#10003;</span>MySQL optimized</li></ul>
+        <div class="flex flex-wrap gap-1.5 mb-4"><span class="tag">Laravel</span><span class="tag">PHP</span><span class="tag">MySQL</span><span class="tag">Sanctum</span></div>
+        <a href="https://github.com/RTalledo27/api-wai" target="_blank" class="inline-flex items-center gap-1.5 text-sm text-accent hover:text-accent/80 font-medium group/link"><span data-key="projects.view_code">View code</span><span class="transition-transform group-hover/link:translate-x-1">&#8594;</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience" class="py-24 px-6">
+  <div class="max-w-4xl mx-auto">
+    <div class="text-center mb-16 reveal-up">
+      <p class="font-mono text-accent text-sm mb-2">// journey</p>
+      <h2 class="font-display font-bold text-4xl md:text-5xl mb-4" data-key="experience.title">Experience</h2>
+      <p class="text-gray-500 dark:text-gray-400" data-key="experience.subtitle">My professional journey</p>
+    </div>
+    <div class="relative">
+      <div class="absolute left-8 top-0 bottom-0 w-px bg-gradient-to-b from-accent via-emerald-500 to-transparent"></div>
+      <div class="relative pl-20 pb-12 reveal-left">
+        <div class="absolute left-5 w-6 h-6 rounded-full bg-accent/10 dark:bg-accent/20 text-accent flex items-center justify-center text-xs border-2 border-white dark:border-gray-950">&#128188;</div>
+        <div class="p-5 rounded-2xl border border-gray-100 dark:border-gray-800 bg-white dark:bg-gray-900 hover:border-accent/50 hover:-translate-y-1 transition-all duration-300 hover:shadow-lg group">
+          <div class="flex flex-wrap items-start justify-between gap-2 mb-2"><div><h3 class="font-display font-semibold text-lg group-hover:text-accent transition-colors" data-key="experience.freelance_title">Freelance Full Stack Developer</h3><p class="text-accent text-sm font-medium" data-key="experience.freelance_company">Independent</p></div><span class="font-mono text-xs text-gray-400 dark:text-gray-500 bg-gray-100 dark:bg-gray-800 px-3 py-1 rounded-full" data-key="experience.freelance_period">2024 – Present</span></div>
+          <p class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed" data-key="experience.freelance_desc">Building web applications and REST APIs for clients. Specializing in Laravel backend and Vue.js / Angular frontend solutions.</p>
+        </div>
+      </div>
+      <div class="relative pl-20 pb-12 reveal-left" style="animation-delay:.15s">
+        <div class="absolute left-5 w-6 h-6 rounded-full bg-emerald-500/10 dark:bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 flex items-center justify-center text-xs border-2 border-white dark:border-gray-950">&#127970;</div>
+        <div class="p-5 rounded-2xl border border-gray-100 dark:border-gray-800 bg-white dark:bg-gray-900 hover:border-accent/50 hover:-translate-y-1 transition-all duration-300 hover:shadow-lg group">
+          <div class="flex flex-wrap items-start justify-between gap-2 mb-2"><div><h3 class="font-display font-semibold text-lg group-hover:text-accent transition-colors" data-key="experience.wai_title">Full Stack Developer</h3><p class="text-accent text-sm font-medium" data-key="experience.wai_company">Wai Technology</p></div><span class="font-mono text-xs text-gray-400 dark:text-gray-500 bg-gray-100 dark:bg-gray-800 px-3 py-1 rounded-full" data-key="experience.wai_period">2024</span></div>
+          <p class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed" data-key="experience.wai_desc">Developed a complete project management system using Angular + Laravel + PostgreSQL. Built REST API, role-based permissions, and Kanban dashboards.</p>
+        </div>
+      </div>
+      <div class="relative pl-20 pb-0 reveal-left" style="animation-delay:.3s">
+        <div class="absolute left-5 w-6 h-6 rounded-full bg-purple-500/10 dark:bg-purple-500/20 text-purple-600 dark:text-purple-400 flex items-center justify-center text-xs border-2 border-white dark:border-gray-950">&#127891;</div>
+        <div class="p-5 rounded-2xl border border-gray-100 dark:border-gray-800 bg-white dark:bg-gray-900 hover:border-accent/50 hover:-translate-y-1 transition-all duration-300 hover:shadow-lg group">
+          <div class="flex flex-wrap items-start justify-between gap-2 mb-2"><div><h3 class="font-display font-semibold text-lg group-hover:text-accent transition-colors" data-key="experience.ucv_title">Systems Engineering Degree</h3><p class="text-accent text-sm font-medium" data-key="experience.ucv_company">Cesar Vallejo University</p></div><span class="font-mono text-xs text-gray-400 dark:text-gray-500 bg-gray-100 dark:bg-gray-800 px-3 py-1 rounded-full" data-key="experience.ucv_period">2020 – 2024</span></div>
+          <p class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed" data-key="experience.ucv_desc">Bachelor's degree in Systems Engineering. Developed strong foundations in software architecture, databases, algorithms, and web development.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="py-24 px-6 bg-gray-50/50 dark:bg-gray-900/30">
+  <div class="max-w-2xl mx-auto text-center reveal-up">
+    <p class="font-mono text-accent text-sm mb-2">// contact</p>
+    <h2 class="font-display font-bold text-4xl md:text-5xl mb-4" data-key="contact.title">Let's work together</h2>
+    <p class="text-gray-500 dark:text-gray-400 mb-10" data-key="contact.subtitle">I'm currently available for freelance projects and remote work.</p>
+    <div class="grid sm:grid-cols-2 gap-4">
+      <a href="https://www.upwork.com/freelancers/~017358f621340ab6d5" target="_blank" class="flex items-center justify-center gap-3 px-6 py-4 rounded-2xl font-medium text-sm bg-accent text-white hover:bg-accent/90 transition-all hover:scale-105 hover:shadow-lg hover:shadow-accent/30 group" data-key="contact.upwork"><span class="group-hover:scale-125 transition-transform">&#128188;</span>Hire me on Upwork</a>
+      <a href="https://www.linkedin.com/in/rtalledo27/" target="_blank" class="flex items-center justify-center gap-3 px-6 py-4 rounded-2xl font-medium text-sm border border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-300 hover:border-accent hover:text-accent bg-white dark:bg-gray-900 transition-all hover:scale-105 group" data-key="contact.linkedin"><span class="group-hover:scale-125 transition-transform">&#128279;</span>Connect on LinkedIn</a>
+      <a href="https://github.com/RTalledo27" target="_blank" class="flex items-center justify-center gap-3 px-6 py-4 rounded-2xl font-medium text-sm border border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-300 hover:border-accent hover:text-accent bg-white dark:bg-gray-900 transition-all hover:scale-105 group" data-key="contact.github"><span class="group-hover:scale-125 transition-transform">&#9000;</span>View my GitHub</a>
+      <a href="mailto:rogitaco@gmail.com" class="flex items-center justify-center gap-3 px-6 py-4 rounded-2xl font-medium text-sm border border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-300 hover:border-accent hover:text-accent bg-white dark:bg-gray-900 transition-all hover:scale-105 group" data-key="contact.email"><span class="group-hover:scale-125 transition-transform">&#128231;</span>Send an email</a>
+    </div>
+  </div>
+</section>
+
+<footer class="py-8 px-6 border-t border-gray-100 dark:border-gray-800">
+  <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
+    <a href="#" class="font-display font-bold text-xl"><span class="text-accent">R</span>T.</a>
+    <p class="text-sm text-gray-400 dark:text-gray-500">Built with Astro + Vue + Tailwind &middot; <span data-key="footer.by">by Romaim Talledo</span> &middot; &copy; 2025</p>
+    <p class="font-mono text-xs text-gray-300 dark:text-gray-600 italic">"Clean code, clear communication, reliable delivery."</p>
+  </div>
+</footer>
+
+</Layout>
+
+<style>
+.gradient-text { background:linear-gradient(90deg,#378ADD,#1D9E75); background-size:200% 100%; -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; animation:gradX 3s ease infinite; }
+@keyframes gradX { 0%,100%{background-position:0% 50%} 50%{background-position:100% 50%} }
+.skill-bar { width:0; animation:barGrow 1.5s cubic-bezier(.4,0,.2,1) forwards; animation-delay:.5s; }
+@keyframes barGrow { from{width:0} to{width:var(--bar-width)} }
+.hero-float { animation:float 6s ease-in-out infinite; }
+@keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-12px)} }
+
+/* REVEAL — fires every time element enters viewport */
+.reveal-up, .reveal-left, .reveal-right { opacity:0; transition:opacity 0.7s ease, transform 0.7s ease; }
+.reveal-up    { transform:translateY(30px); }
+.reveal-left  { transform:translateX(-30px); }
+.reveal-right { transform:translateX(30px); }
+.revealed { opacity:1!important; transform:none!important; }
+
+/* 3D CARD */
+.card-3d { perspective:900px; }
+.card-3d:hover { transform:rotateY(4deg) rotateX(-3deg) scale(1.02); transition:transform 0.3s ease; }
+
+/* TERMINAL */
+.term-tab { color:#6b7280; background:transparent; cursor:pointer; }
+.term-tab.active { color:#378ADD; background:rgba(55,138,221,0.15); }
+.term-tab:hover { color:#378ADD; }
+.code-pane { line-height:1.75; color:#e2e8f0; }
+.code-pane.hidden { display:none; }
+.c-purple{color:#c084fc} .c-green{color:#4ade80} .c-blue{color:#60a5fa} .c-orange{color:#fb923c} .c-white{color:#f1f5f9} .c-yellow{color:#facc15} .c-red{color:#f87171} .c-gray{color:#6b7280}
+
+.tool-tag { padding:.375rem .75rem; border-radius:.5rem; font-size:.875rem; background:white; border:.5px solid #e5e7eb; color:#374151; transition:all .2s; cursor:default; display:inline-block; margin:.125rem; }
+.tool-tag:hover { border-color:#a855f7; color:#a855f7; transform:scale(1.05) translateY(-2px); }
+.dark .tool-tag { background:#1f2937; border-color:#374151; color:#d1d5db; }
+.dark .tool-tag:hover { border-color:#a855f7; color:#a855f7; }
+
+.tag { padding:.25rem .5rem; border-radius:.375rem; font-size:.75rem; background:#f3f4f6; color:#4b5563; font-family:monospace; }
+.dark .tag { background:#1f2937; color:#9ca3af; }
+</style>
+
+<script>
+import { translations } from '../i18n/translations.js';
+
+/* ── LANG ── */
+let currentLang = localStorage.getItem('lang') || 'en';
+function applyTranslations(lang) {
+  const t = translations[lang];
+  document.querySelectorAll('[data-key]').forEach(el => {
+    const keys = el.dataset.key.split('.');
+    let val = t;
+    for (const k of keys) val = val?.[k];
+    if (typeof val === 'string') el.textContent = val;
+  });
+  document.documentElement.lang = lang;
+}
+applyTranslations(currentLang);
+document.addEventListener('lang-change', e => { currentLang = e.detail; applyTranslations(currentLang); });
+
+/* ── SCROLL PROGRESS ── */
+const bar = document.getElementById('scroll-progress');
+window.addEventListener('scroll', () => {
+  bar.style.width = (window.scrollY / (document.body.scrollHeight - window.innerHeight) * 100) + '%';
+}, { passive:true });
+
+/* ── CURSOR ── */
+const dot = document.getElementById('cursor-dot');
+const ring = document.getElementById('cursor-ring');
+if (dot && ring) {
+  document.addEventListener('mousemove', e => {
+    dot.style.left  = (e.clientX - 6) + 'px';  dot.style.top  = (e.clientY - 6) + 'px';
+    ring.style.left = (e.clientX - 16) + 'px'; ring.style.top = (e.clientY - 16) + 'px';
+  });
+  document.querySelectorAll('a,button').forEach(el => {
+    el.addEventListener('mouseenter', () => { dot.style.transform='scale(2.5)'; ring.style.transform='scale(1.5)'; });
+    el.addEventListener('mouseleave', () => { dot.style.transform='scale(1)';   ring.style.transform='scale(1)'; });
+  });
+}
+
+/* ── REVEAL — repeatable (unobserve + re-observe on exit) ── */
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('revealed');
+    } else {
+      e.target.classList.remove('revealed');
+    }
+  });
+}, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+document.querySelectorAll('.reveal-up,.reveal-left,.reveal-right').forEach(el => obs.observe(el));
+
+/* ── COUNTERS — repeatable ── */
+function animateCounter(el) {
+  const target = parseInt(el.dataset.target);
+  el.textContent = '0';
+  let cur = 0;
+  const step = target / (1200 / 16);
+  const t = setInterval(() => {
+    cur = Math.min(cur + step, target);
+    el.textContent = Math.floor(cur);
+    if (cur >= target) clearInterval(t);
+  }, 16);
+}
+const cobs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) animateCounter(e.target);
+    else e.target.textContent = '0';
+  });
+}, { threshold: 0.5 });
+document.querySelectorAll('.counter').forEach(el => cobs.observe(el));
+
+/* ── PARTICLES — adapt to light/dark ── */
+const canvas = document.getElementById('particles-canvas');
+if (canvas) {
+  const ctx = canvas.getContext('2d');
+  let W, H, pts = [];
+  const resize = () => { W = canvas.width = canvas.offsetWidth; H = canvas.height = canvas.offsetHeight; };
+  resize();
+  window.addEventListener('resize', resize, { passive:true });
+  const isDark = () => document.documentElement.classList.contains('dark');
+  class P {
+    reset() {
+      this.x = Math.random()*W; this.y = Math.random()*H;
+      this.size = Math.random()*2+.5;
+      this.vx = (Math.random()-.5)*.4; this.vy = (Math.random()-.5)*.4;
+      this.op = Math.random()*.5+.15;
+      this.col = Math.random()>.5 ? '55,138,221' : '29,158,117';
+    }
+    constructor() { this.reset(); }
+    update() {
+      this.x += this.vx; this.y += this.vy;
+      if (this.x<0||this.x>W||this.y<0||this.y>H) this.reset();
+    }
+    draw() {
+      const alpha = isDark() ? this.op : this.op * 0.35;
+      ctx.beginPath();
+      ctx.arc(this.x, this.y, this.size, 0, Math.PI*2);
+      ctx.fillStyle = `rgba(${this.col},${alpha})`;
+      ctx.fill();
+    }
+  }
+  for (let i=0;i<80;i++) { const p=new P(); pts.push(p); }
+  function frame() {
+    ctx.clearRect(0,0,W,H);
+    pts.forEach(p => { p.update(); p.draw(); });
+    const lineAlpha = isDark() ? 0.1 : 0.04;
+    for (let i=0;i<pts.length;i++) {
+      for (let j=i+1;j<pts.length;j++) {
+        const dx=pts[i].x-pts[j].x, dy=pts[i].y-pts[j].y;
+        const d=Math.sqrt(dx*dx+dy*dy);
+        if (d<100) {
+          ctx.beginPath();
+          ctx.strokeStyle=`rgba(55,138,221,${lineAlpha*(1-d/100)})`;
+          ctx.lineWidth=.5;
+          ctx.moveTo(pts[i].x,pts[i].y);
+          ctx.lineTo(pts[j].x,pts[j].y);
+          ctx.stroke();
+        }
+      }
+    }
+    requestAnimationFrame(frame);
+  }
+  frame();
+}
+
+/* ── TERMINAL TABS ── */
+const tabs = { laravel:'Laravel 10 · PHP 8.2 · MySQL 8.0', vue:'Vue 3 · Vite · Pinia · TypeScript', api:'Laravel · Sanctum · REST · Pagination' };
+['laravel','vue','api'].forEach(id => {
+  const btn = document.getElementById('tab-'+id);
+  if (!btn) return;
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.term-tab').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.code-pane').forEach(p => p.classList.add('hidden'));
+    btn.classList.add('active');
+    document.getElementById('code-'+id)?.classList.remove('hidden');
+    const st = document.getElementById('term-status');
+    if (st) st.textContent = tabs[id];
+  });
+});
+</script>
